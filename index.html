@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Application Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .card{
+        background-color: rgb(0, 208, 255);
+        padding: 30px 0;
+        border-radius: 10px;
+    }
+
+    .container {
+        width: 50%;
+        margin: auto;
+        background: transparent;      /* FIX: remove white box */
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: none;             /* FIX: remove shadow */
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #aaa;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background-color: #59ff00;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #00c5cc;
+    }
+
+    .success {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 10px;
+        background: #d4edda;
+        color: #155724;
+        font-size: 20px;
+        display: none;
+        text-align: center;
+        font-weight: bold;
+        border: 2px solid #b7e4c7;
+        width: 50%;
+        margin: 20px auto;
+    }
+</style>
+</head>
+
+<body>
+    <div class="card">
+
+        <h1>Registration Form</h1>
+
+        <div class="container">
+            <form id="appForm">
+                <label>Full Name</label>
+                <input type="text" id="name" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+               <label>DOB</label>
+        <input type="text" id="DOB" required maxlength="10" placeholder="dd-mm-yyyy">
+
+                <label>Phone Number</label>
+                <input type="text" id="phone" required>
+
+                <label>Gender</label>
+                <select id="gender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Course Applying For</label>
+                <select id="course" required>
+                    <option value="">Select</option>
+                    <option>B.Tech</option>
+                    <option>M.Tech</option>
+                    <option>B.Sc</option>
+                    <option>MCA</option>
+                    <option>B.E</option>
+                </select>
+
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="success" id="successMsg">
+        ✔ Application Submitted Successfully!
+    </div>
+
+<script>
+    document.getElementById("appForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        document.getElementById("appForm").style.display = "none";
+        document.querySelector("h1").style.display = "none";
+        document.querySelector(".card").style.display = "none";
+        document.getElementById("successMsg").style.display = "block";
+        window.scrollTo(0, document.body.scrollHeight);
+    });
+</script>
+
+</body>
+</html>
